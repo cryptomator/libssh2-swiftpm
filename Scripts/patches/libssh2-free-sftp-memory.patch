@@ -1,0 +1,29 @@
+--- a/src/channel.c
++++ b/src/channel.c
+@@ -2627,6 +2627,15 @@
+            free from happening */
+     }
+ 
++    /* After a disconnect message, the close above is skipped, and with it the
++       callback that frees an SFTP channel's LIBSSH2_SFTP. */
++    if(!channel->local.close) {
++        channel->local.close = 1;
++
++        if(channel->close_cb)
++            SSH2_CHANNEL_CLOSE(session, channel);
++    }
++
+     channel->free_state = ssh2_NB_state_idle;
+ 
+     if(channel->exit_signal)
+--- a/src/sftp.c
++++ b/src/sftp.c
+@@ -1081,6 +1081,8 @@
+         SSH2_SAFEFREE(session, sftp->unlink_packet);
+     if(sftp->rename_packet)
+         SSH2_SAFEFREE(session, sftp->rename_packet);
++    if(sftp->posix_rename_packet)
++        SSH2_SAFEFREE(session, sftp->posix_rename_packet);
+     if(sftp->fstatvfs_packet)
+         SSH2_SAFEFREE(session, sftp->fstatvfs_packet);
+     if(sftp->statvfs_packet)

@@ -1,0 +1,5 @@
+module CLibSSH2 {
+	header "CLibSSH2/libssh2.h"
+	header "CLibSSH2/libssh2_sftp.h"
+	export *
+}
