@@ -39,4 +39,7 @@ Both libraries parse data from a server before the login, so apply their securit
 
 ## License
 
-libssh2 is under the [BSD 3-Clause License](Sources/CLibSSH2/COPYING), and OpenSSL under the [Apache License 2.0](Sources/COpenSSL/LICENSE.txt).
+This package is under the [BSD 3-Clause License](LICENSE.txt). The libraries in it keep their own licenses, so an app that uses it has to follow those, too:
+
+- libssh2: [BSD 3-Clause License](Sources/CLibSSH2/COPYING)
+- OpenSSL: [Apache License 2.0](Sources/COpenSSL/LICENSE.txt)
